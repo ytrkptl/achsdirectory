@@ -5,7 +5,7 @@ import CardSkeleton from "./prime/CardSkeleton/CardSkeleton";
 import { ContactsContext } from "@/context/ContactsContext";
 import "./ContactDetails.css";
 
-const ContactDetails = ({ itemNum, contactInfoFromCardList }) => {
+const ContactDetails = ({ itemNum }) => {
   const { contactsNew } = useContext(ContactsContext);
   const [contactInfo, setContactInfo] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -14,13 +14,7 @@ const ContactDetails = ({ itemNum, contactInfoFromCardList }) => {
   useEffect(() => {
     setLoading(true);
 
-    let contactItem;
-
-    if (!contactId) {
-      contactItem = contactInfoFromCardList;
-    } else {
-      contactItem = contactsNew.find((item) => item.id === Number(contactId)).contacts;
-    }
+    const contactItem = contactsNew.find((item) => item.id === Number(contactId)).contacts;
 
     if (!contactItem) {
       setContactInfo(null);
@@ -55,7 +49,7 @@ const ContactDetails = ({ itemNum, contactInfoFromCardList }) => {
     thirdblock,
     fourthblock,
     lunch,
-  } = contactId ? contactInfo : contactInfoFromCardList;
+  } = contactInfo;
   const name = firstname + " " + lastname;
 
   return (
