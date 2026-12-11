@@ -83,18 +83,6 @@
   transform: scale(1.1);
 }
 
-.AboutCard {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #ff69b4;
-  text-align: center;
-  max-width: 600px;
-  margin: auto;
-  line-height: 32px;
-}
-
 @media screen and (max-width: 900px) {
   .growCard2 {
     transition: none;
@@ -107,9 +95,5 @@
 @media screen and (max-width: 500px) {
   .listParent {
     margin: 0px 40px 0px 0px;
-  }
-
-  .AboutCard {
-    max-width: 100%;
   }
 }
