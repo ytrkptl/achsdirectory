@@ -17,7 +17,7 @@ const ContactsProvider = ({ children }) => {
   if (!contactsNew || contactsNew?.length < 1) return <h1>Loading...</h1>;
 
   return (
-    <ContactsContext.Provider value={{ contactsNew, setContactsNew }}>
+    <ContactsContext.Provider value={{ contactsNew }}>
       {children}
     </ContactsContext.Provider>
   );
