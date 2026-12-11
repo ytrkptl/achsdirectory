@@ -1,4 +1,4 @@
-import { Route, Routes, Outlet } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import HomePage from "@/pages/HomePage";
 import DepartmentPage from "@/pages/DepartmentPage";
 import ContactPage from "@/pages/ContactPage";
@@ -9,7 +9,6 @@ import { SubjectUrls } from "./data/subjectUrls";
 const RoutesComponent = () => {
   return (
     <Routes>
-      <Route element={<Outlet />} />
       <Route path="/" index element={<HomePage />} />
       {SubjectUrls.map((subject) => {
         return (
@@ -21,9 +20,8 @@ const RoutesComponent = () => {
           />
         );
       })}
-      <Route exact path="/:departmentId/:contactId" element={<ContactPage />} />
+      <Route path="/:departmentId/:contactId" element={<ContactPage />} />
       <Route
-        exact
         path="/:departmentId/:contactId/info"
         element={<ContactDetailsPage />}
       />
