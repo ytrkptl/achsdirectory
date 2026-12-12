@@ -29,7 +29,6 @@ export default ({ mode }) => {
     },
     resolve: {
       alias: {
-        // eslint-disable-next-line no-undef
         "@": path.resolve(import.meta.dirname, './src'),
         // Add more aliases here
       }
